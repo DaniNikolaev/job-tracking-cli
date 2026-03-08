@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class UserService {
+<<<<<<< HEAD
     private final List<User> users = new ArrayList<>();
 
     public void addUser(User user){
@@ -19,6 +20,16 @@ public class UserService {
         return users.stream()
                 .filter(user -> user.getName().equals(name.toLowerCase()))
                 .collect(Collectors.toList());
+=======
+    private final Map<String, User> users = new HashMap<>();
+
+    public void addUser(User user){
+        users.putIfAbsent(user.getName(), user);
+    }
+
+    public User getUser(String name){
+        return users.get(name.toLowerCase());
+>>>>>>> bc0f7a6a2eaf53b55487170079db56a92bdab92c
     }
 
     public boolean userExists(String name){
@@ -27,6 +38,10 @@ public class UserService {
 
 
     public List<User> getAllUsers(){
+<<<<<<< HEAD
         return new ArrayList<>(users);
+=======
+        return new ArrayList<>(users.values());
+>>>>>>> bc0f7a6a2eaf53b55487170079db56a92bdab92c
     }
 }
