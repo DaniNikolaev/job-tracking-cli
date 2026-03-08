@@ -128,17 +128,10 @@ public class CommandProcessor {
     private void handleSuggestCommand(String[] parts){
         if (parts.length < 2) return;
 
-<<<<<<< HEAD
         String username = parts[1].toLowerCase();
         List<User> users = userService.getUsersByName(username);
         if (users.isEmpty()) return;
         User user = users.get(users.size() - 1);
-=======
-        String username = parts[1];
-        User user = userService.getUser(username);
-
-        if (user == null) return;
->>>>>>> bc0f7a6a2eaf53b55487170079db56a92bdab92c
 
         List<Job> suggestions = recommenderService.suggestJobs(user, 2);
         for (Job job: suggestions){
