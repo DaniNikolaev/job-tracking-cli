@@ -10,18 +10,10 @@ import java.util.stream.Collectors;
 
 public class UserService {
     private final Map<String, User> users = new HashMap<>();
-    //private final List<User> users = new ArrayList<>();
 
     public void addUser(User user){
         users.putIfAbsent(user.getName(), user);
-        //users.add(user);
     }
-
-//    public List<User> getUsersByName(String name){
-//        return users.stream()
-//                .filter(user -> user.getName().equals(name.toLowerCase()))
-//                .collect(Collectors.toList());
-//    }
 
     public User getUser(String name){
         return users.get(name.toLowerCase());
@@ -33,6 +25,5 @@ public class UserService {
 
     public List<User> getAllUsers(){
         return new ArrayList<>(users.values());
-        //return new ArrayList<>(users);
     }
 }

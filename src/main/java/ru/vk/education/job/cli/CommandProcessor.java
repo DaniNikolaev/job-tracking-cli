@@ -133,11 +133,6 @@ public class CommandProcessor {
 
         if (user == null) return;
 
-//        String username = parts[1].toLowerCase();
-//        List<User> users = userService.getUsersByName(username);
-//        if (users.isEmpty()) return;
-//        User user = users.get(users.size() - 1);
-
         List<Job> suggestions = recommenderService.suggestJobs(user, 2);
         for (Job job: suggestions){
             System.out.println(job.toShortString());
