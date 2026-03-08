@@ -28,6 +28,14 @@ dependencies {
 //	implementation 'org.springframework.boot:spring-boot-starter'
 //	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.0.3'
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+test {
+	useJUnitPlatform()
+	testLogging {
+		events "passed", "skipped", "failed"
+	}
 }
 
 tasks.named('test') {
